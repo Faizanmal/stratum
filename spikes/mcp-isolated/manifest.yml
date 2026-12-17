@@ -1,0 +1,36 @@
+modules:
+  function:
+    - key: synthetic-evaluator
+      handler: index.evaluateSyntheticDelta
+  rovo:mcp:
+    - key: stratum-synthetic-mcp
+      name: STRATUM Synthetic MCP
+      tools:
+        - evaluate-synthetic-delta
+  action:
+    - key: evaluate-synthetic-delta
+      name: Evaluate synthetic Delta
+      description: Evaluate the fixed synthetic Delta commitment and staged alternative.
+      function: synthetic-evaluator
+      actionVerb: GET
+      inputs:
+        fixture:
+          title: Synthetic fixture
+          type: string
+          required: true
+          description: Use delta to evaluate the fixed synthetic fixture.
+app:
+  runtime:
+    name: nodejs24.x
+  compatibility:
+    jira:
+      required: true
+  rovo:
+    tag: stratum
+    description: Compute-only evaluation of a fixed synthetic delivery commitment conflict.
+    keywords:
+      - synthetic
+      - feasibility
+      - commitments
+permissions:
+  scopes: []

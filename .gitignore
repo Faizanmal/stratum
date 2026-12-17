@@ -1,0 +1,7 @@
+node_modules/
+.forge/
+.phase00-toolchain/
+spikes/phase-00/dist/
+spikes/phase-00/static/dist/
+spikes/mcp-isolated/dist/
+packages/*/dist/

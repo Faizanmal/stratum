@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>STRATUM Workspace</title>
+    <style>
+      .hidden { display: none; }
+      nav { display: flex; gap: 1rem; margin-block: 1rem; }
+      label { display: block; margin-block: .75rem .25rem; }
+      input, button { font: inherit; padding: .4rem; }
+      main { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
+    <script src="./index.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>STRATUM Workspace</h1>
+      <nav aria-label="Workspace navigation">
+        <a href="#workspace">Workspace</a>
+        <a href="#settings">Settings</a>
+        <a href="#synthetic-validation">Synthetic validation</a>
+      </nav>
+      <section id="workspace-route" aria-labelledby="workspace-title">
+        <h2 id="workspace-title">Workspace</h2>
+        <p id="workspace-message" role="status" aria-live="polite">Loading this installation’s workspace…</p>
+        <dl id="workspace-summary" class="hidden"></dl>
+        <a id="setup-link" class="hidden" href="#settings">Configure this workspace</a>
+      </section>
+      <section id="settings-route" class="hidden" aria-labelledby="settings-title">
+        <h2 id="settings-title">Workspace setup</h2>
+        <p>This setup is stored for this Forge app installation. Jira global administrators can initialize it. All fixture values must be synthetic.</p>
+        <form id="workspace-form">
+          <label for="workspace-name">Workspace name</label>
+          <input id="workspace-name" name="name" required minlength="2" maxlength="120" value="Synthetic Delivery Workspace">
+          <label for="workspace-currency">Operating currency (ISO 4217 code)</label>
+          <input id="workspace-currency" name="currency" required pattern="[A-Za-z]{3}" maxlength="3" value="USD">
+          <label for="workspace-timezone">IANA time zone</label>
+          <input id="workspace-timezone" name="timeZone" required value="UTC">
+          <label for="workspace-project">Default Jira project key (optional)</label>
+          <input id="workspace-project" name="defaultProjectKey" pattern="[A-Za-z][A-Za-z0-9_]{1,15}" maxlength="16">
+          <button id="workspace-save" type="submit">Initialize workspace</button>
+        </form>
+        <p id="workspace-form-message" role="status" aria-live="polite"></p>
+        <dl id="settings-summary" class="hidden"></dl>
+        <section id="role-management" class="hidden" aria-labelledby="role-management-title">
+          <h3 id="role-management-title">Workspace access</h3>
+          <p>Grant a named workspace role to a new Atlassian account. Grants are recorded with the authorizing workspace administrator.</p>
+          <form id="role-form">
+            <label for="member-account-id">Atlassian account ID</label>
+            <input id="member-account-id" name="targetAccountId" required minlength="2" maxlength="128" autocomplete="off">
+            <label for="member-role">Workspace role</label>
+            <select id="member-role" name="role" required>
+              <option value="requester">Requester</option>
+              <option value="planner">Planner</option>
+              <option value="delivery-owner">Delivery owner</option>
+              <option value="finance-legal-reviewer">Finance/legal reviewer</option>
+              <option value="auditor">Auditor</option>
+              <option value="administrator">Workspace administrator</option>
+            </select>
+            <button id="grant-role" type="submit">Grant workspace role</button>
+          </form>
+          <p id="role-message" role="status" aria-live="polite"></p>
+          <h4>Current workspace members</h4>
+          <ul id="member-list" aria-live="polite"></ul>
+        </section>
+      </section>
+      <section id="synthetic-validation-route" class="hidden" aria-labelledby="synthetic-title">
+      <h2 id="synthetic-title">Synthetic validation</h2>
+      <h3>Commitment feasibility</h3>
+      <p>Synthetic data. Existing commitments use 360 of 480 qualified hours.</p>
+      <button id="evaluate" type="button">Evaluate Delta</button>
+      <pre id="result" role="status"></pre>
+      <h3>Reservation persistence</h3>
+      <button id="queue" type="button">Run two competing reservations</button>
+      <button id="receipt" type="button" disabled>Read stored receipt</button>
+      <button id="replay" type="button" disabled>Replay this job</button>
+      <pre id="persistence" role="status"></pre>
+      <h3>Sandbox context</h3>
+      <button id="read-context" type="button">Read configured Jira, Confluence and Graph context</button>
+      <button id="write-marker" type="button">Write marker to configured synthetic Jira issue</button>
+      <pre id="context-result" role="status"></pre>
+      <h3>Sandbox setup</h3>
+      <button id="setup" type="button">Show my actor and installation identifiers</button>
+      <pre id="setup-result" role="status"></pre>
+      </section>
+    </main>
+  </body>
+</html>

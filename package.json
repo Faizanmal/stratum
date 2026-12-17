@@ -1,0 +1,33 @@
+{
+  "name": "stratum-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": ">=24.22.1 <25",
+    "npm": "11.21.3"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "packages/foundation",
+    "spikes/phase-00",
+    "spikes/mcp-isolated"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@stratum/contracts && npm run build --workspace=@stratum/foundation && npm run build --workspace=stratum-phase-00 && npm run build --workspace=stratum-mcp-isolated",
+    "lint": "eslint .",
+    "typecheck": "npm run build --workspace=@stratum/contracts && npm run build --workspace=@stratum/foundation && npm run typecheck --workspace=@stratum/contracts && npm run typecheck --workspace=@stratum/foundation && npm run typecheck --workspace=stratum-phase-00 && npm run typecheck --workspace=stratum-mcp-isolated",
+    "test": "npm run test --workspace=@stratum/contracts && npm run test --workspace=@stratum/foundation && npm run test --workspace=stratum-phase-00 && npm run test --workspace=stratum-mcp-isolated",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0"
+  },
+  "overrides": {
+    "prosemirror-view": "1.42.3"
+  }
+}

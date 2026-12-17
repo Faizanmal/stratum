@@ -1,0 +1,91 @@
+modules:
+  jira:globalPage:
+    - key: stratum-platform-spike
+      title: STRATUM Workspace
+      resource: spike-ui
+      resolver:
+        function: spike-resolver
+  function:
+    - key: spike-resolver
+      handler: index.handler
+    - key: persistence-worker
+      handler: index.runPersistence
+      timeoutSeconds: 120
+    - key: synthetic-action
+      handler: index.evaluateFromRovo
+  consumer:
+    - key: persistence-consumer
+      queue: phase-zero-persistence
+      function: persistence-worker
+  sql:
+    - key: main
+      engine: mysql
+  rovo:agent:
+    - key: synthetic-reviewer
+      name: STRATUM Synthetic Reviewer
+      prompt: Call evaluate-synthetic-delta with fixture set to delta. Report the tool
+        result without inventing any data. Work with the synthetic fixture only.
+      conversationStarters:
+        - Evaluate the synthetic Delta commitment.
+      actions:
+        - evaluate-synthetic-delta
+  rovo:mcp:
+    - key: synthetic-commitment-tools
+      name: STRATUM Synthetic Tools
+      tools:
+        - evaluate-synthetic-delta
+  action:
+    - key: evaluate-synthetic-delta
+      name: Evaluate synthetic Delta
+      description: Evaluate the fixed, synthetic Delta scenario and its staged alternative.
+      function: synthetic-action
+      actionVerb: GET
+      inputs:
+        fixture:
+          title: Synthetic fixture
+          type: string
+          required: true
+          description: Use delta to evaluate the fixed synthetic fixture.
+resources:
+  - key: spike-ui
+    path: static/dist
+app:
+  runtime:
+    name: nodejs24.x
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  rovo:
+    tag: stratum
+    description: Evaluate synthetic commitment feasibility and check the resulting schedule.
+    keywords:
+      - synthetic
+      - feasibility
+      - commitments
+  storage:
+    entities:
+      - name: phase-zero-capacity
+        attributes:
+          epoch:
+            type: integer
+          available:
+            type: integer
+          winner:
+            type: string
+      - name: phase-zero-outbox
+        attributes:
+          winner:
+            type: string
+          reserved:
+            type: integer
+  id: ari:cloud:ecosystem::app/60919eb9-5691-47d0-a449-72eea872c3ea
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:page:confluence
+    - read:graph:issue:jira
+    - read:graph:user:atlassian

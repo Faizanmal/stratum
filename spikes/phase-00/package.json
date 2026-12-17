@@ -1,0 +1,31 @@
+{
+  "name": "stratum-phase-00",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "scripts": {
+    "build": "tsc && esbuild src/frontend.ts --bundle --target=es2022 --outfile=static/dist/index.js && node -e \"require('node:fs').copyFileSync('static/index.html', 'static/dist/index.html')\"",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "@forge/api": "8.6.0",
+    "@forge/bridge": "7.5.1",
+    "@forge/events": "3.0.12",
+    "@forge/kvs": "2.1.4",
+    "@forge/resolver": "2.0.2",
+    "@forge/sql": "4.0.12",
+    "@stratum/foundation": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "prosemirror-view": "1.42.3"
+  }
+}
