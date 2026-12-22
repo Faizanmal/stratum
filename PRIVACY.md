@@ -14,6 +14,10 @@ The Forge resolver checks the Atlassian account and installation context supplie
 
 Atlassian operates Jira and the Forge platform. Atlassian may process service, security, and operational information under its own privacy terms. See the [Atlassian Privacy Policy](https://www.atlassian.com/legal/privacy-policy).
 
+## App logs
+
+Atlassian Forge makes app logs available to the app owner for troubleshooting by default after installation. Logs may contain invocation details, error messages, and stack traces. This app does not intentionally write scenario or hour values to logs. Forge logs are available in Developer Console for up to 30 days. A site administrator can disable the app owner's access to logs or view and download them from Atlassian Admin. See Atlassian's [Forge app log documentation](https://developer.atlassian.com/platform/forge/view-app-logs/) and [logging guidelines](https://developer.atlassian.com/platform/forge/logging-guidelines/).
+
 ## Retention and contact
 
 The app does not retain demo inputs or results. Questions or privacy requests can be submitted through [STRATUM repository support](https://github.com/Faizanmal/stratum/issues/new/choose).
